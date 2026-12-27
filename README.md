@@ -85,6 +85,15 @@ active webhook. Do not expect real coverage without a live, accepted test.
 Read [operator notes](pilot/README.md), [security and data](SECURITY.md), and
 [release notes](RELEASE_NOTES.md). Run only one Python polling worker for the same bot.
 
+## Community feedback
+
+[Rate AntiTroll Shield or suggest an improvement](https://github.com/katermo0931-eng/antitroll-shield/issues/new?template=product-feedback.yml).
+
+Feedback is voluntary and public. Use synthetic examples only; never submit private
+messages, personal data, chat IDs or credentials. For vulnerabilities, follow
+[SECURITY.md](SECURITY.md). Feedback informs reviewed improvements and regression
+tests; it does not automatically change moderation rules.
+
 ## License
 
 This edition uses the Apache License, Version 2.0; see
