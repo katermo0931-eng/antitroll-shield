@@ -1,0 +1,14 @@
+# Private runtime state and secrets
+.env
+.env.*
+!.env.example
+*.env
+!*.env.example
+*.sqlite
+*.sqlite-*
+*.sqlite.stop
+*.db
+*.db-*
+*.db.stop
+__pycache__/
+*.py[cod]

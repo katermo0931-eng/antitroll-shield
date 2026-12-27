@@ -1,0 +1,15 @@
+[Unit]
+Description=AntiTroll offline expiry cleanup
+
+[Service]
+Type=oneshot
+User=antitroll
+Group=antitroll
+WorkingDirectory=/opt/antitroll
+ExecStart=/usr/bin/flock -n -E 0 /var/lib/antitroll/worker.lock /usr/bin/python3 -m pilot_safety /var/lib/antitroll/pilot.sqlite --cleanup-expired-offline --confirm-stopped-and-erase
+StateDirectory=antitroll
+StateDirectoryMode=0700
+UMask=0077
+NoNewPrivileges=true
+ProtectSystem=strict
+ProtectHome=true

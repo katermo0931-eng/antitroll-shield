@@ -1,0 +1,25 @@
+[Unit]
+Description=AntiTroll closed Telegram pilot
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=antitroll
+Group=antitroll
+WorkingDirectory=/opt/antitroll
+EnvironmentFile=/etc/antitroll/pilot.env
+Environment=ANTITROLL_DB=/var/lib/antitroll/pilot.sqlite
+ExecStart=/usr/bin/flock -n /var/lib/antitroll/worker.lock /usr/bin/python3 -m telegram_adapter
+Restart=on-failure
+RestartSec=30
+StateDirectory=antitroll
+StateDirectoryMode=0700
+UMask=0077
+NoNewPrivileges=true
+ProtectSystem=strict
+ProtectHome=true
+PrivateTmp=true
+
+[Install]
+WantedBy=multi-user.target
